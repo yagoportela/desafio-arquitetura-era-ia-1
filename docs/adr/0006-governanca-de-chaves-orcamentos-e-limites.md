@@ -64,8 +64,11 @@ novo). O arquivo de runtime não é versionado.
 OK: orçamento e RPM recusaram antes do provider.
 ```
 
-- `docker compose exec app env` mostra apenas `GATEWAY_BASE_URL`,
-  `GATEWAY_API_KEY_FILE` e `TICKETS_FILE`.
+- `docker compose exec app env` não contém `FAKE_OPENAI_KEY`,
+  `FAKE_ANTHROPIC_KEY` nem as chaves `sk-*` dos providers. As variáveis
+  adicionadas pela aplicação são `GATEWAY_BASE_URL`, `GATEWAY_API_KEY_FILE` e
+  `TICKETS_FILE`; a imagem base ainda expõe variáveis próprias, como `PATH` e
+  `LANG`.
 - `docker compose config` mostra o serviço `app` sem `env_file` e sem
   `FAKE_*`.
 - O `gateway-init` grava `gateway/runtime/app.key`; o arquivo é ignorado pelo

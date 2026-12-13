@@ -18,6 +18,19 @@ Perguntas usadas em cada decisão:
 2. Cabe no orçamento de latência da borda?
 3. O resultado é consumível aos poucos?
 
+## Opções consideradas
+
+| Feature | Opções avaliadas | Escolha e motivo |
+|---|---|---|
+| F1 | síncrono; streaming; assíncrono request-reply | síncrono: o cliente está esperando a confirmação na tela e a saída é curta; streaming não ajudaria a consumir um JSON de valores fixos, e o assíncrono adicionaria polling sem necessidade. |
+| F2 | síncrono; streaming; assíncrono request-reply | streaming: o atendente começa a ler e editar assim que o primeiro trecho chega; o síncrono deixava ~16 s sem nenhum byte e o assíncrono não faz sentido para alguém olhando a tela. |
+| F3 | síncrono; streaming; assíncrono request-reply | assíncrono request-reply: ninguém fica esperando o painel, o mês inteiro leva ~90 s e não cabe no orçamento de 30 s da borda; o painel não expõe callback para receber streaming. |
+| F4 | síncrono; streaming; assíncrono request-reply | síncrono: a automação de troca espera o resultado completo e não há humano para consumir pedaços; o assíncrono exigiria polling em uma automação que hoje chama a rota diretamente. |
+
+A mesma árvore de decisão leva a modos diferentes porque os contratos têm
+consumidores e orçamentos de latência diferentes. Não foi adotado um modo único
+para todas as features.
+
 ## F1 — classificação de ticket
 
 - **Contrato:** roda na abertura do ticket, com o cliente esperando a confirmação
