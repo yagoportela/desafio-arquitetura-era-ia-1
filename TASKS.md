@@ -142,18 +142,18 @@
 
 ### Fase 4 — Plano, piloto, gateway e tag `v2-decoupled`
 
-- [ ] Escrever `docs/refactoring-plan.md` com componentes-alvo, estratégias e critério de pronto.
-- [ ] Fazer o piloto em um único componente (provável `llm.py`/F1).
-- [ ] Registrar medição antes/depois do piloto.
-- [ ] Registrar pelo menos uma revisão do plano com base no piloto/medição.
-- [ ] Registrar o handoff para o agente de IA: o que foi entregue, como testes e métrica aceitaram/rejeitar.
-- [ ] Subir o serviço `gateway` (LiteLLM) e o `gateway-db` (Postgres).
-- [ ] Criar as capacidades lógicas em `gateway/`.
-- [ ] Refatorar o app para ports & adapters.
-- [ ] Deixar o cliente do gateway em um único componente; features não podem importá-lo.
-- [ ] Remover SDKs/chaves dos providers de `app/`.
-- [ ] Rodar a suíte de caracterização sem alteração e confirmar que passa.
-- [ ] Medir a v2 e versionar `metrics/results/v2-decoupled.csv` + PNG.
+- [x] Escrever `docs/refactoring-plan.md` com componentes-alvo, estratégias e critério de pronto.
+- [x] Fazer o piloto em um único componente (`llm.py`/F1).
+- [x] Registrar medição antes/depois do piloto.
+- [x] Registrar pelo menos uma revisão do plano com base no piloto/medição.
+- [x] Registrar o handoff para o agente de IA.
+- [x] Subir o serviço `gateway` (LiteLLM) e o `gateway-db` (Postgres).
+- [x] Criar as capacidades lógicas em `gateway/`.
+- [x] Refatorar o app para ports & adapters.
+- [x] Deixar o cliente do gateway em um único componente; features não o importam.
+- [x] Remover SDKs/chaves dos providers de `app/`.
+- [x] Rodar a suíte de caracterização sem alteração: `10 passed`.
+- [x] Medir a v2 e versionar `metrics/results/v2-decoupled.csv` + PNG.
 - [ ] Criar a tag `v2-decoupled`.
 
 **Critério de pronto:** app só chama o gateway; testes passam sem alteração; métrica melhorou; tag publicada.

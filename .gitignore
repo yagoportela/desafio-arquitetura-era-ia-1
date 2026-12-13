@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .env
+
+# Chaves geradas automaticamente pelo gateway em runtime.
+gateway/runtime/*
+!gateway/runtime/.gitkeep

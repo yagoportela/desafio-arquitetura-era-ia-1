@@ -5,6 +5,81 @@ services:
     ports:
       - "8090:8090"
 
+  gateway-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-litellm}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-litellm-local}
+      POSTGRES_DB: ${POSTGRES_DB:-litellm}
+    volumes:
+      - gateway-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  gateway:
+    image: ghcr.io/berriai/litellm:v1.102.1
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    env_file: .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./gateway/config.yaml:/app/config.yaml:ro
+    depends_on:
+      gateway-db:
+        condition: service_healthy
+      provider-fake:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:4000/health/liveliness')\""]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+      start_period: 10s
+
+  gateway-init:
+    image: python:3.12-slim
+    command: ["sh", "-c", "python /init/init_keys.py && touch /keys/ready && tail -f /dev/null"]
+    env_file: .env
+    environment:
+      GATEWAY_URL: http://gateway:4000
+      KEY_DIR: /keys
+    volumes:
+      - ./gateway:/init:ro
+      - ./gateway/runtime:/keys
+    depends_on:
+      gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /keys/ready"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+      start_period: 5s
+
+  app:
+    build: ./app
+    environment:
+      GATEWAY_BASE_URL: http://gateway:4000
+      GATEWAY_API_KEY_FILE: /keys/app.key
+      TICKETS_FILE: /data/tickets.jsonl
+    volumes:
+      - ./data:/data:ro
+      - ./gateway/runtime:/keys:ro
+    healthcheck:
+      # CMD-SHELL funciona tanto no Docker Compose quanto no provider Podman do WSL.
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')\""]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      gateway-init:
+        condition: service_healthy
+
   edge:
     image: nginx:1.27-alpine
     ports:
@@ -15,17 +90,5 @@ services:
       app:
         condition: service_healthy
 
-  app:
-    build: ./app
-    env_file: .env
-    volumes:
-      - ./data:/data:ro
-    healthcheck:
-      # CMD-SHELL funciona tanto no Docker Compose quanto no provider Podman do WSL.
-      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')\""]
-      interval: 2s
-      timeout: 3s
-      retries: 20
-    depends_on:
-      provider-fake:
-        condition: service_healthy
+volumes:
+  gateway-db-data:
