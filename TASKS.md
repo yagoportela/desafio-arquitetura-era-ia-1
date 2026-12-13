@@ -121,22 +121,22 @@
 - [x] Registrar o comando único da suíte (README final na Fase 7).
 - [x] Rodar a suíte contra a v1: **10 passed em 32,10 s**.
 - [x] Confirmar `app/` idêntico ao base.
-- [ ] Criar a tag `v1-coupled`.
+- [x] Criar a tag `v1-coupled` (commit `095ef14`).
 - [ ] Garantir que a suíte não muda entre `v1-coupled` e `v2-decoupled`.
 
 **Critério de pronto:** suíte passa na v1; tag `v1-coupled` existe; `git diff` de `app/` contra o base está vazio.
 
 ### Fase 3 — Métrica de acoplamento
 
-- [ ] Criar `metrics/coupling.py` com a régua exata do requisito 3.
-- [ ] Ler imports relativos e absolutos; excluir `__init__.py` e bibliotecas externas.
-- [ ] Calcular Ca, Ce, I, A, D com arredondamento de 2 casas.
-- [ ] Gravar CSV com cabeçalho `component,ca,ce,i,a,d`.
-- [ ] Gerar gráfico A × I com a Main Sequence.
-- [ ] Validar manualmente 2–3 componentes da v1.
-- [ ] Criar worktree da `v1-coupled` e medir.
-- [ ] Versionar `metrics/results/v1-coupled.csv` e o PNG.
-- [ ] Confirmar que rodar o script da `main` sobre o checkout da v1 reproduz o CSV.
+- [x] Criar `metrics/coupling.py` com a régua exata do requisito 3.
+- [x] Ler imports relativos e absolutos; excluir `__init__.py` e bibliotecas externas.
+- [x] Calcular Ca, Ce, I, A, D com arredondamento de 2 casas.
+- [x] Gravar CSV com cabeçalho `component,ca,ce,i,a,d`.
+- [x] Gerar gráfico A × I com a Main Sequence.
+- [x] Validar manualmente a v1: `config` (6,0,0,0,1), `llm` (4,1,0.20,0,0.80), `schemas` (5,0,0,0,1).
+- [x] Criar worktree da `v1-coupled` e medir.
+- [x] Versionar `metrics/results/v1-coupled.csv` e o PNG.
+- [ ] Confirmar que rodar o script da `main` sobre o checkout da v1 reproduz o CSV (checagem de hash).
 
 **Critério de pronto:** CSV + gráfico versionados e reproduzíveis para a v1.
 
