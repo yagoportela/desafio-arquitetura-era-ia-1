@@ -21,7 +21,8 @@ services:
     volumes:
       - ./data:/data:ro
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')"]
+      # CMD-SHELL funciona tanto no Docker Compose quanto no provider Podman do WSL.
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')\""]
       interval: 2s
       timeout: 3s
       retries: 20
