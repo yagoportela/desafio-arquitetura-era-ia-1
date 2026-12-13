@@ -160,43 +160,43 @@
 
 ### Fase 5 — Governança, resiliência e fallback
 
-- [ ] Configurar chaves virtuais com budget e RPM.
-- [ ] Criar provisionamento automático da chave do app (`gateway-init`).
-- [ ] Garantir que a chave do app não exige passo manual no `docker compose up`.
-- [ ] Configurar timeout explícito por capacidade.
-- [ ] Configurar 1 retry com backoff por destino.
-- [ ] Configurar fallback técnico entre providers em todas as capacidades.
-- [ ] Configurar fallback com modelo fraco conforme a decisão por feature.
-- [ ] Declarar no README o máximo de tentativas por destino.
-- [ ] Criar `gateway/governance_demo.py` ou roteiro equivalente.
-- [ ] Demonstrar recusa por orçamento sem chamada ao provider.
-- [ ] Demonstrar recusa por RPM sem chamada ao provider.
-- [ ] Testar primário em `error_500` → sucesso via fallback em `/admin/calls`.
-- [ ] Testar ambos os large em `error_500` → comportamento da tabela de fallback.
-- [ ] Testar ambos os providers inteiros em `error_500` → F3 falha com motivo em até 60 s.
-- [ ] Testar F1 com primário em `timeout` → resposta em até 15 s.
-- [ ] Testar F2 com primário em `midstream_error` → `event: error` no stream.
-- [ ] Escrever o ADR de fallback com a evidência large × mini.
+- [x] Configurar chaves virtuais com budget e RPM.
+- [x] Criar provisionamento automático da chave do app (`gateway-init`).
+- [x] Garantir que a chave do app não exige passo manual no `docker compose up`.
+- [x] Configurar timeout explícito por capacidade.
+- [x] Configurar 1 retry com backoff por destino (2 tentativas por destino em `/admin/calls`).
+- [x] Configurar fallback técnico entre providers em todas as capacidades.
+- [x] Configurar fallback com modelo fraco conforme a decisão por feature.
+- [ ] Declarar no README o máximo de tentativas por destino (Fase 7).
+- [x] Criar `gateway/governance_demo.py`.
+- [x] Demonstrar recusa por orçamento sem chamada ao provider (`429 budget_exceeded`, 0 calls).
+- [x] Demonstrar recusa por RPM sem chamada ao provider (`429 throttling_error`, 0 calls).
+- [x] Testar primário em `error_500` → sucesso via fallback em `/admin/calls`.
+- [x] Testar ambos os large em `error_500` → F1/F2/F3 via mini, F4 502.
+- [x] Testar ambos os providers inteiros em `error_500` → F3 `failed` em 14,59 s.
+- [x] Testar F1 com primário em `timeout` → 200 via fallback em 7,35 s.
+- [x] Testar F2 com primário em `midstream_error` → `event: error` no stream.
+- [ ] Escrever o ADR de fallback com a evidência large × mini (Fase 7).
 
 **Critério de pronto:** cada mecanismo tem efeito observável via `/admin/calls` ou pela borda.
 
 ### Fase 6 — Modos de execução na `main`
 
-- [ ] F1: síncrono com timeout explícito.
-- [ ] F2: streaming SSE com `Content-Type: text/event-stream` e `X-Accel-Buffering: no`.
-- [ ] F2: primeiro trecho em até 1,5 s e antes da metade do tempo total.
-- [ ] F2: erro no meio do stream vira `event: error` no formato sugerido.
-- [ ] F3: `202 Accepted` com `Location` e `Retry-After`.
-- [ ] F3: status `200` com `pending`/`running`/`failed`; `failed` com motivo.
-- [ ] F3: `303 See Other` quando `done`.
-- [ ] F3: resultado em `GET /reports/topics/{id}` com `total_tickets=5000`.
-- [ ] F3: pool de 4 threads para reduzir o tempo total.
-- [ ] F3: tarefa que não termina chega a `failed` em até 60 s.
-- [ ] F4: síncrono com timeout explícito.
-- [ ] Garantir nenhum 504 da borda em todos os cenários.
-- [ ] Atualizar/complementar os testes da `main` para F2 e F3.
-- [ ] Medir a `main` e versionar `metrics/results/main.csv` + PNG.
-- [ ] Escrever o ADR único de execução com uma seção por feature.
+- [x] F1: síncrono com timeout explícito (1,38 s no normal).
+- [x] F2: streaming SSE com `Content-Type: text/event-stream` e `X-Accel-Buffering: no`.
+- [x] F2: primeiro trecho em 1,00 s (antes da metade dos 16,42 s totais).
+- [x] F2: erro no meio do stream vira `event: error` no formato sugerido.
+- [x] F3: `202 Accepted` com `Location` e `Retry-After` em 0,21 s.
+- [x] F3: status `200` com `pending`/`running`/`failed`; `failed` com motivo.
+- [x] F3: `303 See Other` quando `done`.
+- [x] F3: resultado em `GET /reports/topics/{id}` com `total_tickets=5000`.
+- [x] F3: pool de 4 threads (mês inteiro em 88,16 s; 34 chamadas).
+- [x] F3: tarefa que não termina chega a `failed` em 14,59 s.
+- [x] F4: síncrono com timeout explícito (1,32 s no normal).
+- [x] Garantir nenhum 504 da borda em todos os cenários.
+- [x] Atualizar/complementar os testes da `main` para F2 e F3: **12 passed**.
+- [x] Medir a `main` e versionar `metrics/results/main.csv` + PNG.
+- [ ] Escrever o ADR único de execução com uma seção por feature (Fase 7).
 
 **Critério de pronto:** todos os limites de tempo e contratos da `main` comprovados pela borda.
 
