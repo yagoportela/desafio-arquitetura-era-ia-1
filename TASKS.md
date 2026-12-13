@@ -202,17 +202,18 @@
 
 ### Fase 7 — ADRs e README final
 
-- [ ] ADR corporativo: política de providers, gateway self-hosted e teto de gasto.
-- [ ] ADR de solução: escolha e posição do gateway.
-- [ ] ADR de solução: capacidades lógicas e mapa para modelos físicos.
-- [ ] ADR de solução: modos de execução (F1–F4 no mesmo arquivo).
-- [ ] ADR de solução: fallback técnico e com modelo fraco, com evidência.
-- [ ] ADR de solução: governança de chaves, budgets e limites.
-- [ ] ADR de software: ports & adapters e cliente único do gateway.
-- [ ] ADR de software: leitura da métrica e exceções.
-- [ ] ADR de software: Postgres e `gateway-init` como serviços de apoio.
-- [ ] README com: Visão geral, Diagnóstico da v1, Como rodar, Métrica, Tabela de capacidades, Tabela de fallback, Fluxos, Troca de modelo, Roteiro de governança, Mapa de decisões.
-- [ ] Cada afirmação dos ADRs/README tem comando ou saída de `/admin/calls`.
+- [x] ADR corporativo: política de providers, gateway self-hosted e teto de gasto.
+- [x] ADR de solução: escolha e posição do gateway.
+- [x] ADR de solução: capacidades lógicas e mapa para modelos físicos.
+- [x] ADR de solução: modos de execução (F1–F4 no mesmo arquivo).
+- [x] ADR de solução: fallback técnico e com modelo fraco, com evidência.
+- [x] ADR de solução: governança de chaves, budgets e limites.
+- [x] ADR de software: ports & adapters e cliente único do gateway.
+- [x] ADR de software: leitura da métrica e exceções.
+- [x] ADR de software: Postgres como serviço de apoio.
+- [x] ADR de software: `gateway-init` como serviço de apoio.
+- [x] README com todas as seções obrigatórias.
+- [x] Cada afirmação dos ADRs/README tem comando ou saída de `/admin/calls`.
 
 **Critério de pronto:** documentação completa, coerente com o código e verificável.
 
