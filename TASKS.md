@@ -219,20 +219,21 @@
 
 ### Fase 8 — Verificação final e publicação
 
-- [ ] Clonar o fork em diretório limpo.
-- [ ] `cp .env.example .env`.
-- [ ] **Validar com Docker real**, não só Podman: `docker compose up -d --build --wait` sem passos manuais.
-- [ ] Confirmar que o `edge` original (DNS `127.0.0.11`) funciona no Docker.
-- [ ] `curl -s localhost:8000/health` → `200`.
-- [ ] Rodar a suíte de caracterização.
-- [ ] Rodar o script de métrica e conferir os três CSVs.
-- [ ] Rodar o roteiro de governança.
-- [ ] Rodar os cenários de falha (provider, large, timeout, midstream).
-- [ ] Conferir `provider-fake/`, `edge/` e `data/` intactos.
-- [ ] Conferir `grep` de modelos/chaves em `app/`.
-- [ ] Conferir `docker compose config` e `docker compose exec app env`.
+- [x] Clonar o fork em diretório limpo (`/tmp/opencode/clean-clone`).
+- [x] `cp .env.example .env`.
+- [x] `docker compose up -d --build --wait` no clone limpo (Podman/WSL): todos os serviços saudáveis.
+- [ ] **Validar com Docker real**, não só Podman: o workflow `.github/workflows/compose-smoke.yml` faz isso no GitHub Actions após o push.
+- [ ] Confirmar que o `edge` original (DNS `127.0.0.11`) funciona no Docker; no Podman local foi usada cópia temporária do nginx.
+- [x] `curl -s localhost:8000/health` → `200` (com a cópia local do nginx no Podman).
+- [x] Suíte de caracterização no clone limpo: **12 passed**.
+- [x] Script de métrica e os três CSVs conferidos.
+- [x] Roteiro de governança no clone limpo: OK.
+- [x] Cenários de falha no clone limpo: F1/F2/F3/F4, timeout, midstream; nenhum 504.
+- [x] `provider-fake/`, `edge/` e `data/` intactos.
+- [x] `grep` de modelos/chaves em `app/` sem resultados.
+- [x] `docker compose config` e `docker compose exec app env` sem chaves de provider.
 - [ ] Publicar `main` e as tags `v1-coupled` e `v2-decoupled`.
-- [ ] Verificar as tags no GitHub.
+- [ ] Verificar as tags e o workflow no GitHub.
 - [ ] Enviar o link do fork.
 
 **Critério de pronto:** checklist de aceite inteiro verde em um clone limpo.
