@@ -44,10 +44,10 @@ services:
   gateway-init:
     image: python:3.12-slim
     command: ["sh", "-c", "python /init/init_keys.py && touch /keys/ready && tail -f /dev/null"]
-    env_file: .env
     environment:
       GATEWAY_URL: http://gateway:4000
       KEY_DIR: /keys
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
     volumes:
       - ./gateway:/init:ro
       - ./gateway/runtime:/keys

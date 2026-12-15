@@ -47,6 +47,8 @@ script detecta e recria quando o serviço reinicia.
 ## Evidência
 
 - `docker compose ps` mostra `gateway-init` saudável.
+- `gateway-init` não usa `env_file`: recebe apenas `GATEWAY_URL`, `KEY_DIR` e
+  `LITELLM_MASTER_KEY`, sem as chaves dos providers.
 - Log: `chave criada: helpdesk-app -> /keys/app.key`.
 - `gateway/runtime/app.key` existe e não é versionado.
 - `docker compose config` mostra o `app` sem `env_file` e sem `FAKE_*`.
